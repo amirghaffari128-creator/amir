@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+
+  <title>پخش صوت | HOSSEIN Media</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="grain"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a href="index.html#home" class="brand">
+      <span class="brand-mark">H.</span>
+      <span class="brand-name">
+        <strong>HOSSEIN</strong>
+        <small>مدیا حسین</small>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html#home">خانه</a>
+      <a href="latest.html">تازه‌ها</a>
+      <a href="index.html#audio">صوت و مداحی</a>
+      <a href="madahan.html">مداحان</a>
+      <a href="index.html#about">درباره ما</a>
+    </nav>
+
+    <a href="latest.html" class="header-link">
+      <span>↗</span>
+      <span>
+        AUDIO ARCHIVE
+        <small>بازگشت به تازه‌ها</small>
+      </span>
+    </a>
+
+  </header>
+
+
+  <main class="audio-detail-page">
+
+    <a href="latest.html" class="audio-back-link">
+      <span>→</span>
+      بازگشت به تازه‌ها
+    </a>
+
+    <section class="audio-detail" id="audio-detail">
+
+      <div class="audio-detail-cover">
+        <img id="detail-cover" src="" alt="">
+        <span class="detail-cover-mark">H.</span>
+      </div>
+
+      <div class="audio-detail-info">
+
+        <span class="section-overline">
+          HOSSEIN MEDIA / AUDIO
+        </span>
+
+        <span class="detail-category" id="detail-category">
+          AUDIO
+        </span>
+
+        <h1 id="detail-title">عنوان صوت</h1>
+
+        <p class="detail-madah" id="detail-madah">
+          نام مداح
+        </p>
+
+        <div class="detail-divider"></div>
+
+        <div class="detail-meta">
+
+          <div>
+            <small>مناسبت</small>
+            <strong id="detail-occasion">---</strong>
+          </div>
+
+          <div>
+            <small>تاریخ انتشار</small>
+            <strong id="detail-date">---</strong>
+          </div>
+
+        </div>
+
+        <p class="detail-description" id="detail-description"></p>
+
+        <div class="detail-player">
+
+          <audio id="audio-player" preload="metadata"></audio>
+
+          <button
+            type="button"
+            class="detail-play-button"
+            id="play-button"
+            aria-label="پخش صوت"
+          >
+            ▶
+          </button>
+
+          <div class="player-main">
+
+            <div class="player-progress">
+              <input
+                type="range"
+                id="audio-progress"
+                min="0"
+                max="100"
+                value="0"
+              >
+            </div>
+
+            <div class="player-times">
+              <span id="current-time">00:00</span>
+              <span id="duration">00:00</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <a
+          href="#"
+          class="audio-download-button"
+          id="download-audio"
+          download
+        >
+          <span>↓</span>
+          دانلود فایل صوتی
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <div class="audio-not-found" id="audio-not-found" hidden>
+      <span>H.</span>
+      <h2>صوت مورد نظر پیدا نشد</h2>
+      <p>ممکن است این اثر حذف شده باشد یا آدرس آن اشتباه باشد.</p>
+      <a href="latest.html" class="primary-button">
+        بازگشت به آرشیو
+      </a>
+    </div>
+
+  </main>
+
+
+  <footer class="site-footer">
+
+    <a href="index.html#home" class="footer-brand">
+      HOSSEIN<span>.</span>
+      <small>مدیا حسین</small>
+    </a>
+
+    <p>
+      HOSSEIN MEDIA
+      <small>رسانه‌ای برای روایت و ماندگاری</small>
+    </p>
+
+    <a href="index.html#home">
+      BACK TO TOP
+      <small>بازگشت به بالا ↑</small>
+    </a>
+
+  </footer>
+
+
+  <script src="audio-data.js"></script>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const audioId = params.get("id");
+
+    const audio = audioItems.find(item => item.id === audioId);
+
+    const detailPage = document.getElementById("audio-detail");
+    const notFound = document.getElementById("audio-not-found");
+
+    if (!audio) {
+
+      detailPage.hidden = true;
+      notFound.hidden = false;
+      document.title = "صوت پیدا نشد | HOSSEIN Media";
+
+    } else {
+
+      document.title = audio.title + " | HOSSEIN Media";
+
+      document.getElementById("detail-title").textContent = audio.title;
+      document.getElementById("detail-madah").textContent = audio.madah;
+      document.getElementById("detail-category").textContent = audio.category;
+      document.getElementById("detail-occasion").textContent = audio.occasion;
+      document.getElementById("detail-date").textContent = audio.date;
+      document.getElementById("detail-description").textContent = audio.description;
+
+      const cover = document.getElementById("detail-cover");
+
+      cover.src = audio.cover;
+      cover.alt = audio.title;
+
+      cover.onerror = function () {
+        this.style.display = "none";
+      };
+
+      const player = document.getElementById("audio-player");
+      const playButton = document.getElementById("play-button");
+      const progress = document.getElementById("audio-progress");
+      const currentTime = document.getElementById("current-time");
+      const duration = document.getElementById("duration");
+      const download = document.getElementById("download-audio");
+
+      player.src = audio.file;
+      download.href = audio.file;
+
+      function formatTime(seconds) {
+
+        if (!Number.isFinite(seconds)) return "00:00";
+
+        const minutes = Math.floor(seconds / 60);
+        const remaining = Math.floor(seconds % 60);
+
+        return String(minutes).padStart(2, "0") +
+          ":" +
+          String(remaining).padStart(2, "0");
+      }
+
+      playButton.addEventListener("click", async () => {
+
+        if (player.paused) {
+
+          try {
+            await player.play();
+          } catch (error) {
+            alert("فایل صوتی قابل پخش نیست. آدرس فایل را بررسی کنید.");
+          }
+
+        } else {
+
+          player.pause();
+
+        }
+
+      });
+
+      player.addEventListener("play", () => {
+        playButton.textContent = "Ⅱ";
+      });
+
+      player.addEventListener("pause", () => {
+        playButton.textContent = "▶";
+      });
+
+      player.addEventListener("loadedmetadata", () => {
+        duration.textContent = formatTime(player.duration);
+      });
+
+      player.addEventListener("timeupdate", () => {
+
+        currentTime.textContent = formatTime(player.currentTime);
+
+        if (Number.isFinite(player.duration) && player.duration > 0) {
+          progress.value =
+            (player.currentTime / player.duration) * 100;
+        }
+
+      });
+
+      progress.addEventListener("input", () => {
+
+        if (Number.isFinite(player.duration) && player.duration > 0) {
+          player.currentTime =
+            (progress.value / 100) * player.duration;
+        }
+
+      });
+
+      player.addEventListener("ended", () => {
+        playButton.textContent = "▶";
+        progress.value = 0;
+      });
+
+    }
+  </script>
+
+</body>
+</html>
