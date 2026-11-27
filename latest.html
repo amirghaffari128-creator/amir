@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+
+  <title>تازه‌ها | حسین مدیا</title>
+
+  <link rel="stylesheet" href="styles.css"><script src="theme.js" defer></script>
+</head>
+
+<body>
+
+  <div class="grain"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a href="index.html#home" class="brand">
+      <span class="brand-mark">ح</span><span class="brand-name"><strong>حسین مدیا</strong><small>رسانه‌ای برای روایت و ماندگاری</small></span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html#home">خانه</a>
+      <a href="latest.html" class="active">تازه‌ها</a>
+      <a href="index.html#audio">صوت و مداحی</a>
+      <a href="madahan.html">مداحان</a>
+      <a href="index.html#about">درباره ما</a>
+    </nav>
+
+    <div class="header-actions"><a href="index.html#home" class="header-link">
+      <span>↗</span>
+      <span>
+        حسین مدیا
+        <small>بازگشت به خانه</small>
+      </span>
+    </a><button class="theme-toggle" type="button" aria-label="تغییر پوسته"><span class="theme-icon">☼</span></button><button class="menu-toggle" aria-label="باز کردن فهرست" aria-expanded="false">☰</button></div>
+
+  </header>
+
+
+  <main class="latest-page">
+
+    <!-- INTRO -->
+    <section class="latest-hero">
+
+      <span class="section-overline">
+        حسین مدیا / آرشیو صوتی
+      </span>
+
+      <h1>
+        تازه‌ترین
+        <span>صداها</span>
+      </h1>
+
+      <p>
+        جدیدترین صوت‌ها و آثار منتشرشده در آرشیو حسین مدیا
+      </p>
+
+      <div class="latest-stats">
+        <span id="audio-count">۰ اثر صوتی</span>
+        <i></i>
+        <span>به‌روزرسانی آثار</span>
+      </div>
+
+    </section>
+
+
+    <!-- SEARCH AND FILTER -->
+    <section class="latest-tools">
+
+      <div class="latest-search">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="audio-search"
+          placeholder="جست‌وجوی نام مداح یا عنوان اثر..."
+        >
+      </div>
+
+      <div class="latest-filters">
+
+        <button class="filter-btn active" data-filter="all">
+          همه آثار
+        </button>
+
+        <button class="filter-btn" data-filter="روضه">
+          روضه
+        </button>
+
+        <button class="filter-btn" data-filter="شور">
+          شور
+        </button>
+
+        <button class="filter-btn" data-filter="واحد">
+          واحد
+        </button>
+
+        <button class="filter-btn" data-filter="زمینه">
+          زمینه
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- صوت GRID -->
+    <section class="latest-results">
+
+      <div class="latest-results-heading">
+        <div>
+          <span class="section-overline">تازه‌ترین انتشارها</span>
+          <h2>آخرین <span>انتشارها</span></h2>
+        </div>
+
+        <span class="latest-sort">
+          جدیدترین‌ها در ابتدا
+        </span>
+      </div>
+
+      <div class="latest-audio-grid" id="latest-audio-grid">
+        <!-- کارت‌ها با JavaScript ساخته می‌شوند -->
+      </div>
+
+      <div class="latest-empty" id="latest-empty" hidden>
+        <span>ح</span>
+        <h3>موردی پیدا نشد</h3>
+        <p>عبارت جست‌وجو یا دسته‌بندی دیگری را امتحان کنید.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <a href="index.html#home" class="footer-brand">
+      حسین مدیا<span>.</span>
+      <small>حسین مدیا</small>
+    </a>
+
+    <p>
+      حسین مدیا
+      <small>رسانه‌ای برای روایت و ماندگاری</small>
+    </p>
+
+    <a href="index.html#home">
+      بازگشت به بالا
+      <small>بازگشت به بالا ↑</small>
+    </a>
+
+  </footer>
+
+
+  <script src="audio-data.js"></script>
+
+  <script>
+    const grid = document.getElementById("latest-audio-grid");
+    const searchInput = document.getElementById("audio-search");
+    const emptyMessage = document.getElementById("latest-empty");
+    const countElement = document.getElementById("audio-count");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let currentFilter = "all";
+
+    function renderAudio(items) {
+
+      grid.innerHTML = "";
+
+      countElement.textContent =
+        new Intl.NumberFormat("fa-IR").format(items.length) + " اثر صوتی";
+
+      if (items.length === 0) {
+        emptyMessage.hidden = false;
+        return;
+      }
+
+      emptyMessage.hidden = true;
+
+      items.forEach((audio) => {
+
+        const card = document.createElement("a");
+        card.className = "latest-audio-card";
+        card.href = "audio.html?id=" + encodeURIComponent(audio.id);
+
+        const cover = document.createElement("div");
+        cover.className = "latest-card-cover";
+
+        const image = document.createElement("img");
+        image.src = audio.cover;
+        image.alt = audio.title;
+        image.loading = "lazy";
+
+        image.onerror = function () {
+          this.style.display = "none";
+          cover.classList.add("cover-fallback");
+        };
+
+        const category = document.createElement("span");
+        category.className = "latest-card-category";
+        category.textContent = audio.category;
+
+        const play = document.createElement("span");
+        play.className = "latest-card-play";
+        play.textContent = "▶";
+
+        cover.append(image, category, play);
+
+        const info = document.createElement("div");
+        info.className = "latest-card-info";
+
+        const title = document.createElement("h3");
+        title.textContent = audio.title;
+
+        const madah = document.createElement("p");
+        madah.textContent = audio.madah;
+
+        const meta = document.createElement("div");
+        meta.className = "latest-card-meta";
+
+        const occasion = document.createElement("span");
+        occasion.textContent = audio.occasion;
+
+        const date = document.createElement("span");
+        date.textContent = audio.date;
+
+        meta.append(occasion, date);
+        info.append(title, madah, meta);
+        card.append(cover, info);
+
+        grid.appendChild(card);
+
+      });
+    }
+
+    function filterAudio() {
+
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = audioItems.filter((audio) => {
+
+        const matchesSearch =
+          audio.title.toLowerCase().includes(query) ||
+          audio.madah.toLowerCase().includes(query);
+
+        const matchesCategory =
+          currentFilter === "all" ||
+          audio.category === currentFilter;
+
+        return matchesSearch && matchesCategory;
+      });
+
+      renderAudio(filtered);
+    }
+
+    searchInput.addEventListener("input", filterAudio);
+
+    filterButtons.forEach((button) => {
+
+      button.addEventListener("click", () => {
+
+        filterButtons.forEach((item) =>
+          item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        currentFilter = button.dataset.filter;
+
+        filterAudio();
+      });
+
+    });
+
+    // جدیدترین آثار در ابتدای فهرست
+    const sortedAudio = [...audioItems].reverse();
+
+    audioItems.splice(0, audioItems.length, ...sortedAudio);
+
+    renderAudio(audioItems);
+  </script>
+
+</body>
+</html>

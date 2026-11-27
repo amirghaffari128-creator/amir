@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <title>مداحان | حسین مدیا</title>
+  <link rel="stylesheet" href="styles.css"><script src="theme.js" defer></script>
+</head>
+
+<body>
+  <div class="grain"></div>
+
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">ح</span><span class="brand-name"><strong>حسین مدیا</strong><small>رسانه‌ای برای روایت و ماندگاری</small></span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html#latest">تازه‌ها</a>
+      <a href="index.html#audio">صوت و مداحی</a>
+      <a href="madahan.html" class="active">مداحان</a>
+      <a href="index.html#visual">تصاویر</a>
+      <a href="index.html#about">درباره ما</a>
+    </nav>
+
+    <div class="header-actions"><a href="index.html" class="header-link">
+      <span>↗</span>
+      <span>خانه<small>صفحه اصلی</small></span>
+    </a><button class="theme-toggle" type="button" aria-label="تغییر پوسته"><span class="theme-icon">☼</span></button><button class="menu-toggle" aria-label="باز کردن فهرست" aria-expanded="false">☰</button></div>
+  </header>
+
+  <main class="madahan-page">
+
+    <section class="madahan-hero">
+      <span class="section-overline">حسین مدیا / مداحان</span>
+      <h1>آرشیو <span>مداحان</span></h1>
+      <p>مجموعه‌ای از مداحان و ذاکران اهل‌بیت</p>
+
+      <div class="madahan-count">
+        <strong id="profile-count">80</strong>
+        <span>مداح در آرشیو</span>
+      </div>
+    </section>
+
+    <section class="madahan-directory">
+
+      <div class="directory-heading">
+        <div>
+          <span class="section-overline">صداها</span>
+          <h2>فهرست <span>مداحان</span></h2>
+        </div>
+
+        <input
+          type="search"
+          id="madah-search"
+          class="madah-search"
+          placeholder="جستجوی نام مداح..."
+          aria-label="جستجوی مداح"
+        >
+      </div>
+
+      <div class="madahan-grid" id="madahan-grid"></div>
+
+      <p class="no-results" id="no-results" hidden>
+        مداحی با این نام پیدا نشد.
+      </p>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html" class="footer-brand">
+      حسین مدیا<span>.</span>
+      <small>مدیا حسین</small>
+    </a>
+
+    <p>
+      حسین مدیا
+      <small>رسانه‌ای برای روایت و ماندگاری</small>
+    </p>
+
+    <a href="index.html">
+      بازگشت به خانه
+      <small>بازگشت به صفحه اصلی</small>
+    </a>
+  </footer>
+
+  <script>
+    /*
+      =====================================
+      فهرست مداحان
+      نام و آدرس عکس‌ها را اینجا ویرایش کن.
+      عکس‌ها را داخل assets/madahan قرار بده.
+      =====================================
+    */
+
+    const madahan = [
+      { name: "حاج منصور ارضی", image: "assets/madahan/01.jpg" },
+      { name: "حاج محمود کریمی", image: "assets/madahan/02.jpg" },
+      { name: "حاج احمد واعظی", image: "assets/madahan/03.jpg" },
+      { name: "حاج محمدرضا طاهری", image: "assets/madahan/04.jpg" },
+      { name: "حاج مهدی سلحشور", image: "assets/madahan/05.jpg" },
+      { name: "حاج حسن عطایی", image: "assets/madahan/06.jpg" },
+      { name: "وحید شکری", image: "assets/madahan/07.jpg" },
+      { name: "امیر برومند", image: "assets/madahan/08.jpg" },
+      { name: "محمدرضا فتوحی", image: "assets/madahan/09.jpg" },
+      { name: "حاج علی پورکاوه", image: "assets/madahan/10.jpg" },
+      { name: "میثم مطیعی", image: "assets/madahan/11.jpg" },
+      { name: "حاج نریمان پناهی", image: "assets/madahan/12.jpg" },
+      { name: "عبدالرضا هلالی", image: "assets/madahan/13.jpg" },
+      { name: "حسین ستوده", image: "assets/madahan/14.jpg" },
+      { name: "مجید بنی فاطمه", image: "assets/madahan/15.jpg" },
+      { name: "علی پناهی", image: "assets/madahan/16.jpg" },
+      { name: "حسین طاهری", image: "assets/madahan/17.jpg" },
+      { name: "حسین عینی فرد", image: "assets/madahan/18.jpg" },
+      { name: "سیدرضا نریمانی", image: "assets/madahan/19.jpg" },
+      { name: "علی اکبر حائری", image: "assets/madahan/20.jpg" },
+      { name: "محمدحسین پویانفر", image: "assets/madahan/21.jpg" },
+      { name: "مجتبی رمضانی", image: "assets/madahan/22.jpg" },
+      { name: "مهرداد ملکی", image: "assets/madahan/23.jpg" },
+      { name: "مهدی رعنایی", image: "assets/madahan/24.jpg" },
+      { name: "امیر کرمانشاهی", image: "assets/madahan/25.jpg" },
+      { name: "مرتضی یبرنژاد", image: "assets/madahan/26.jpg" },
+      { name: "امین قدیم", image: "assets/madahan/27.jpg" },
+      { name: "پیام کیانی", image: "assets/madahan/28.jpg" },
+      { name: "روح الله رحیمیان", image: "assets/madahan/29.jpg" },
+      { name: "امیر طلاجوران", image: "assets/madahan/30.jpg" },
+      { name: "حنیف طاهری", image: "assets/madahan/31.jpg" },
+      { name: "محمد اسداللهی", image: "assets/madahan/32.jpg" },
+      { name: "محمد عطایی نیا", image: "assets/madahan/33.jpg" },
+      { name: "حسن شالبافان", image: "assets/madahan/34.jpg" },
+      { name: "سیدرضا تحویلدار", image: "assets/madahan/35.jpg" },
+      { name: "ابوذر روحی", image: "assets/madahan/36.jpg" },
+      { name: "محمد فصولی", image: "assets/madahan/37.jpg" },
+      { name: "محمدرضا جدیدوند", image: "assets/madahan/38.jpg" },
+      { name: "سید امیر حسینی", image: "assets/madahan/39.jpg" },
+      { name: "سیدمهدی میرداماد", image: "assets/madahan/40.jpg" },
+      { name: "حسین سیب سرخی", image: "assets/madahan/41.jpg" },
+      { name: "محسن عراقی", image: "assets/madahan/42.jpg" },
+      { name: "حاج حسن خلج", image: "assets/madahan/43.jpg" },
+      { name: "محسن محمدی پناه", image: "assets/madahan/44.jpg" },
+      { name: "مهدی رسولی", image: "assets/madahan/45.jpg" },
+      { name: "امین شادکام زکریا", image: "assets/madahan/46.jpg" },
+      { name: "سید علی مومنی", image: "assets/madahan/47.jpg" },
+      { name: "حمید علیمی", image: "assets/madahan/48.jpg" },
+      { name: "مرحوم حسین بختیاری", image: "assets/madahan/49.jpg" },
+      { name: "حاج سعید حدادیان", image: "assets/madahan/50.jpg" },
+      { name: "محمدحسین حدادیان", image: "assets/madahan/51.jpg" },
+      { name: "مجید رضانژاد", image: "assets/madahan/52.jpg" },
+      { name: "حاج حیدر خمسه", image: "assets/madahan/53.jpg" },
+      { name: "محمود عیدانیان", image: "assets/madahan/54.jpg" },
+      { name: "مهدی سماواتی", image: "assets/madahan/55.jpg" },
+      { name: "حسن حسینخانی", image: "assets/madahan/56.jpg" },
+      { name: "محمد مهدی حسیخانی", image: "assets/madahan/57.jpg" },
+      { name: "محمد حسن فیضی", image: "assets/madahan/58.jpg" },
+      { name: "حاج مرتضی طاهری", image: "assets/madahan/59.jpg" },
+      { name: "حسین سازور", image: "assets/madahan/60.jpg" },
+      { name: "ابراهیم زیادزاده", image: "assets/madahan/61.jpg" },
+      { name: "حاج صادق آهنگران", image: "assets/madahan/62.jpg" },
+      { name: "علی اصغر پورامید", image: "assets/madahan/63.jpg" },
+      { name: "حسین خسروی", image: "assets/madahan/64.jpg" },
+      { name: "پیمان رضوانی", image: "assets/madahan/65.jpg" },
+      { name: "احسان لطفی", image: "assets/madahan/66.jpg" },
+      { name: "عرفان لطفی", image: "assets/madahan/67.jpg" },
+      { name: "امیر حسین حضرتی", image: "assets/madahan/68.jpg" },
+      { name: "حسن رحیمی", image: "assets/madahan/69.jpg" },
+      { name: "امیرحسین کریمی", image: "assets/madahan/70.jpg" },
+      { name: "حسین ایزدخواه", image: "assets/madahan/71.jpg" },
+      { name: "سید محمدرضا نوشه ور", image: "assets/madahan/72.jpg" },
+      { name: "سید حجت بحرالعلومی", image: "assets/madahan/73.jpg" },
+      { name: "امیر کرمانشاهی", image: "assets/madahan/74.jpg" },
+      { name: "حمید دادوندی", image: "assets/madahan/75.jpg" },
+      { name: "ابوذر بیوکافی", image: "assets/madahan/78.jpg" },
+      { name: "علی پوستین دوز", image: "assets/madahan/79.jpg" }
+
+
+
+    ];
+
+    const grid = document.getElementById("madahan-grid");
+    const search = document.getElementById("madah-search");
+    const noResults = document.getElementById("no-results");
+
+    function renderMadahan(items) {
+      grid.innerHTML = "";
+
+      items.forEach((madah) => {
+        const originalIndex = madahan.indexOf(madah);
+        const card = document.createElement("a");
+
+        card.className = "madah-card";
+        card.href = "madah.html?name=" + encodeURIComponent(madah.name) +
+            "&image=" + encodeURIComponent(madah.image);
+
+        const avatar = document.createElement("div");
+        avatar.className = "madah-avatar";
+
+        const fallback = document.createElement("span");
+        fallback.className = "avatar-fallback";
+        fallback.textContent = madah.name.trim().charAt(0);
+
+        const img = document.createElement("img");
+        img.src = madah.image;
+        img.alt = madah.name;
+        img.loading = "lazy";
+
+        img.onerror = function () {
+          img.style.display = "none";
+        };
+
+        avatar.appendChild(fallback);
+        avatar.appendChild(img);
+
+        const name = document.createElement("span");
+        name.className = "madah-name";
+        name.textContent = madah.name;
+
+        card.appendChild(avatar);
+        card.appendChild(name);
+        grid.appendChild(card);
+      });
+
+      noResults.hidden = items.length !== 0;
+    }
+
+    search.addEventListener("input", () => {
+      const query = search.value.trim();
+      const filtered = madahan.filter(item => item.name.includes(query));
+      renderMadahan(filtered);
+    });
+
+    renderMadahan(madahan);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+
+  <title>پروفایل مداح | حسین مدیا</title>
+  <link rel="stylesheet" href="styles.css"><script src="theme.js" defer></script>
+</head>
+
+<body>
+
+<div class="grain"></div>
+
+<header class="site-header">
+
+  <a href="index.html" class="brand">
+    <span class="brand-mark">ح</span><span class="brand-name"><strong>حسین مدیا</strong><small>رسانه‌ای برای روایت و ماندگاری</small></span>
+  </a>
+
+  <nav class="main-nav">
+    <a href="index.html#latest">تازه‌ها</a>
+    <a href="index.html#audio">صوت و مداحی</a>
+    <a href="madahan.html">مداحان</a>
+    <a href="index.html#visual">تصاویر</a>
+    <a href="index.html#about">درباره ما</a>
+  </nav>
+
+  <div class="header-actions"><a href="madahan.html" class="header-link">
+    <span>↗</span>
+    <span>
+      مداحان
+      <small>بازگشت به مداحان</small>
+    </span>
+  </a><button class="theme-toggle" type="button" aria-label="تغییر پوسته"><span class="theme-icon">☼</span></button><button class="menu-toggle" aria-label="باز کردن فهرست" aria-expanded="false">☰</button></div>
+
+</header>
+
+
+<main class="madah-profile">
+
+  <section class="profile-hero">
+
+    <div class="profile-image-box">
+      <img id="madah-image" src="" alt="">
+    </div>
+
+    <div class="profile-info">
+
+      <span class="section-overline">
+        حسین مدیا / صفحه مداح
+      </span>
+
+      <h1 id="madah-name">نام مداح</h1>
+
+      <p class="profile-subtitle">
+        آرشیو اختصاصی آثار و اجراها
+      </p>
+
+      <div class="profile-line"></div>
+
+      <p class="profile-description">
+        در این صفحه می‌توانید مجموعه آثار صوتی،
+        تصویری و مطالب مرتبط با این مداح را مشاهده کنید.
+      </p>
+
+      <a href="madahan.html" class="primary-button">
+        بازگشت به فهرست مداحان
+        <span class="button-arrow">↙</span>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <section class="profile-content">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-overline">آرشیو اختصاصی</span>
+        <h2>آرشیو <span>آثار</span></h2>
+      </div>
+    </div>
+
+    <div class="profile-empty">
+      <span class="empty-symbol">ح</span>
+      <h3>آثار این مداح</h3>
+      <p>
+        به‌زودی صوت‌ها، تصاویر، ویدئوها و دیگر آثار
+        این مداح در این قسمت قرار می‌گیرند.
+      </p>
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer class="site-footer">
+
+  <a href="index.html" class="footer-brand">
+    حسین مدیا<span>.</span>
+    <small>حسین مدیا</small>
+  </a>
+
+  <p>
+    حسین مدیا
+    <small>رسانه‌ای برای روایت و ماندگاری</small>
+  </p>
+
+  <a href="madahan.html">
+    بازگشت به مداحان
+    <small>بازگشت به مداحان</small>
+  </a>
+
+</footer>
+
+
+<script>
+
+  // دریافت اطلاعات مداح از آدرس صفحه
+
+  const params = new URLSearchParams(window.location.search);
+
+  const madahName = params.get("name");
+  const madahImage = params.get("image");
+
+  const nameElement = document.getElementById("madah-name");
+  const imageElement = document.getElementById("madah-image");
+
+  if (madahName) {
+
+    nameElement.textContent = madahName;
+    document.title = madahName + " | حسین مدیا";
+
+    if (madahImage) {
+      imageElement.src = madahImage;
+      imageElement.alt = madahName;
+    } else {
+      imageElement.style.display = "none";
+    }
+
+    imageElement.onerror = function () {
+      imageElement.style.display = "none";
+    };
+
+  } else {
+
+    nameElement.textContent = "مداح انتخاب نشده است";
+    imageElement.style.display = "none";
+
+  }
+
+</script>
+
+</body>
+</html>
